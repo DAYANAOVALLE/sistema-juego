@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="12"
+      prefWidth="320" prefHeight="380"
+      xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.proyecto.controllers.LoginController">
+
+    <padding><Insets top="30" bottom="30" left="40" right="40"/></padding>
+
+    <Label text="Control de Videojuegos"
+           style="-fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: #308fdd;"/>
+
+    <Label text="Iniciar sesión"
+           style="-fx-font-size: 13px; -fx-text-fill: #555;"/>
+
+    <Separator/>
+
+    <Label text="Usuario" style="-fx-font-weight: bold;"/>
+    <TextField fx:id="usuarioField" promptText="Nombre de usuario" maxWidth="240"/>
+
+    <Label text="Contraseña" style="-fx-font-weight: bold;"/>
+    <PasswordField fx:id="passwordField" promptText="Contraseña" maxWidth="240"/>
+
+    <Button text="Ingresar"
+            onAction="#handleLogin"
+            prefWidth="200"
+            style="-fx-background-color: #308fdd; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+    <Separator/>
+
+    <Label text="¿No tienes cuenta?" style="-fx-text-fill: #666;"/>
+
+    <Button text="Crear cuenta nueva"
+            onAction="#handleCrearCuenta"
+            prefWidth="200"
+            style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+    <Label fx:id="mensajeLabel" style="-fx-text-fill: red;"/>
+
+</VBox>

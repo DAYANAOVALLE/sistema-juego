@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.text.*?>
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+            prefHeight="540.0" prefWidth="640.0"
+            xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.proyecto.controllers.Controller">
+
+    <center>
+        <VBox prefWidth="640.0" spacing="14.0" BorderPane.alignment="CENTER">
+
+            <padding>
+                <Insets bottom="20.0" left="24.0" right="24.0" top="20.0"/>
+            </padding>
+
+            <Label style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #308fdd;"
+                   text="FORMULARIO DE REGISTRO"/>
+
+            <Separator/>
+
+            <Label text="GÉNERO" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="generoCombo" prefWidth="200.0">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Masculino"/>
+                        <String fx:value="Femenino"/>
+                        <String fx:value="Otro"/>
+                        <String fx:value="Prefiero no decir"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <Label text="EDAD" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="edadField" maxWidth="120.0" promptText="Ej: 22"/>
+
+            <Label text="SENTIMIENTO ACTUAL" style="-fx-font-weight: bold;"/>
+            <Slider fx:id="sliderEstado" blockIncrement="10" majorTickUnit="20"
+                    max="100" min="0" minorTickCount="4"
+                    showTickLabels="true" showTickMarks="true" value="50"/>
+            <Label fx:id="labelEstado"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Neutral"/>
+
+            <Separator/>
+
+            <Label style="-fx-font-weight: bold;" text="HORAS DIARIAS"/>
+
+            <HBox spacing="20">
+                <Label text="Horas de juego:" VBox.vgrow="NEVER"/>
+                <TextField fx:id="horasJuegoField" prefWidth="80"/>
+                <Label text="Horas productivas:"/>
+                <TextField fx:id="horasProductivasField" prefWidth="80"/>
+            </HBox>
+
+            <!-- Cerrar sesión -->
+            <HBox alignment="CENTER_RIGHT">
+                <Button text="🚪 Cerrar sesión"
+                        onAction="#cerrarSesion"
+                        style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <!-- Botones -->
+            <HBox spacing="10">
+                <Button fx:id="btnGuardarRegistro"
+                        text="💾 Guardar registro"
+                        onAction="#verificarHoras"
+                        style="-fx-background-color: #308fdd;
+               -fx-text-fill: white;
+               -fx-font-weight: bold;"/>
+
+                <Button fx:id="btnApiGames"
+                        text="Ver juegos API"
+                        onAction="#abrirJuegosAPI"/>
+
+                <Button fx:id="btnMisRegistros"
+                        text="📋 Mis registros"
+                        onAction="#verMisRegistros"
+                        style="-fx-background-color: #ff9800;
+               -fx-text-fill: white;
+               -fx-font-weight: bold;"/>
+
+                <Button fx:id="btnVerRegistros"
+                        text="📊 Ver datos anónimos"
+                        onAction="#mostrarRegistrosAnonimos"
+                        visible="false"
+                        style="-fx-background-color: #6f42c1; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                <Button fx:id="btnExportar"
+                        text="📥 Exportar CSV"
+                        onAction="#exportarCSV"
+                        visible="false"
+                        style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

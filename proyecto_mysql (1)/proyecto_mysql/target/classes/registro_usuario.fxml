@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="12"
+      prefWidth="360" prefHeight="440"
+      xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.proyecto.controllers.RegistroController">
+
+    <padding><Insets top="30" bottom="30" left="40" right="40"/></padding>
+
+    <Label text="Crear nueva cuenta"
+           style="-fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #28a745;"/>
+
+    <Separator/>
+
+    <Label text="Nombre de usuario" style="-fx-font-weight: bold;"/>
+    <TextField fx:id="nuevoUsuarioField" promptText="Ej: juan_perez" maxWidth="260"/>
+
+    <Label text="Contraseña" style="-fx-font-weight: bold;"/>
+    <PasswordField fx:id="nuevoPasswordField" promptText="Mínimo 4 caracteres" maxWidth="260"/>
+
+    <Label text="Confirmar contraseña" style="-fx-font-weight: bold;"/>
+    <PasswordField fx:id="confirmarPasswordField" promptText="Repite la contraseña" maxWidth="260"/>
+
+    <Label text="Tipo de cuenta" style="-fx-font-weight: bold;"/>
+    <ComboBox fx:id="rolCombo" prefWidth="200"/>
+
+    <!-- Solo visible para consumidor -->
+    <TextField fx:id="codigoConsumidorField"
+               promptText="Código de investigador"
+               maxWidth="260"
+               visible="false"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Registrarse"
+                onAction="#handleRegistrar"
+                prefWidth="130"
+                style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Cancelar"
+                onAction="#handleCancelar"
+                prefWidth="100"
+                style="-fx-background-color: #dc3545; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Label fx:id="mensajeLabel" style="-fx-text-fill: red;" wrapText="true" maxWidth="280"/>
+
+</VBox>

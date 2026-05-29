@@ -1,0 +1,328 @@
+@startuml SistemaJuego_UML
+
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam packageStyle rectangle
+
+' ══════════════════════════════════════
+' PAQUETE: database
+' ══════════════════════════════════════
+package "com.proyecto.database" {
+
+    class ConexionDB <<Singleton>> {
+        - {static} URL : String
+        - {static} USER : String
+        - {static} PASSWORD : String
+        - {static} instancia : ConexionDB
+        - conexion : Connection
+        --
+        - ConexionDB()
+        + {static} getInstance() : ConexionDB
+        + getConexion() : Connection
+        + cerrar() : void
+    }
+
+    class ConexionMongo <<Singleton>> {
+        - {static} URI : String
+        - {static} instancia : ConexionMongo
+        - cliente : MongoClient
+        - database : MongoDatabase
+        --
+        - ConexionMongo()
+        + {static} getInstance() : ConexionMongo
+        + getDatabase() : MongoDatabase
+        + cerrar() : void
+    }
+
+    class ConexionSQLite <<Singleton>> {
+        - {static} instancia : ConexionSQLite
+        - conexion : Connection
+        --
+        - ConexionSQLite()
+        + {static} getInstance() : ConexionSQLite
+        + getConexion() : Connection
+        + cerrar() : void
+    }
+
+    class InicializadorBD {
+        + {static} inicializar() : void
+    }
+}
+
+' ══════════════════════════════════════
+' PAQUETE: service
+' ══════════════════════════════════════
+package "com.proyecto.service" {
+
+    class Usuario {
+        - nombreUsuario : String
+        - password : String
+        - rol : String
+        --
+        + Usuario(nombreUsuario, password, rol)
+        + getNombreUsuario() : String
+        + getPassword() : String
+        + getRol() : String
+    }
+
+    class Juego {
+        - titulo : String
+        - genero : String
+        - plataforma : String
+        - publisher : String
+        --
+        + Juego(titulo, genero, plataforma, publisher)
+        + getTitulo() : String
+        + getGenero() : String
+        + getPlataforma() : String
+        + getPublisher() : String
+    }
+
+    class JuegoBiblioteca {
+        - id : int
+        - nombreUsuario : String
+        - titulo : String
+        - genero : String
+        - plataforma : String
+        - publisher : String
+        - estadoEmocional : String
+        - comentario : String
+        --
+        + JuegoBiblioteca(id, nombreUsuario, titulo, genero, plataforma, publisher, estadoEmocional, comentario)
+        + getId() : int
+        + getNombreUsuario() : String
+        + getTitulo() : String
+        + getGenero() : String
+        + getPlataforma() : String
+        + getPublisher() : String
+        + getEstadoEmocional() : String
+        + getComentario() : String
+    }
+
+    class Registro {
+        - id : int
+        - genero : String
+        - edad : int
+        - sentimiento : double
+        - horasJuego : int
+        - horasProductivas : int
+        --
+        + Registro(id, genero, edad, sentimiento, horasJuego, horasProductivas)
+        + Registro(genero, edad, sentimiento, horasJuego, horasProductivas)
+        + getId() : int
+        + getGenero() : String
+        + getEdad() : int
+        + getSentimiento() : double
+        + getHorasJuego() : int
+        + getHorasProductivas() : int
+        + setId(id) : void
+        + setGenero(genero) : void
+        + setEdad(edad) : void
+        + setSentimiento(sentimiento) : void
+        + setHorasJuego(horasJuego) : void
+        + setHorasProductivas(horasProductivas) : void
+        + actualizarDesde(r : Registro) : void
+    }
+
+    class GestorUsuarios <<Singleton>> {
+        - {static} instancia : GestorUsuarios
+        --
+        - GestorUsuarios()
+        + {static} getInstance() : GestorUsuarios
+        + registrarUsuario(nombre, password, rol) : boolean
+        + autenticar(nombre, password) : Usuario
+        + sincronizarUsuariosMongo() : void
+    }
+
+    class GestorRegistros <<Singleton>> {
+        - {static} instancia : GestorRegistros
+        - {static} USAR_SQLITE : boolean
+        --
+        - GestorRegistros()
+        + {static} getInstance() : GestorRegistros
+        - obtenerConexion() : Connection
+        + guardarRegistro(nombreUsuario, r : Registro) : int
+        + obtenerTodosLosRegistros() : List<Registro>
+        + obtenerRegistrosUsuario(nombreUsuario) : List<Registro>
+        + obtenerRegistroPorId(id, nombreUsuario) : Registro
+        + actualizarRegistro(id, nombreUsuario, r : Registro) : boolean
+        + eliminarRegistro(id, nombreUsuario) : boolean
+        + guardarJuegoBiblioteca(usuario, juego : Juego, estado, comentario) : void
+        + obtenerBiblioteca(usuario) : List<String[]>
+        + eliminarJuegoBiblioteca(id) : void
+        + actualizarEstadoJuego(id, estado) : void
+        + guardarAlerta(registroId, tipo, mensaje) : void
+        + obtenerProfesionales() : List<String[]>
+        + guardarExportacion(nombreUsuario, ruta, total) : void
+        + registrarCobroExportacion(nombreUsuario, totalRegistros) : void
+        + abrirSesion(nombreUsuario, rol) : int
+        + cerrarSesion(sesionId, nombreUsuario) : void
+    }
+
+    class GestorMongo {
+        --
+        + guardarRegistroMongo(nombreUsuario, r : Registro) : void
+        + actualizarRegistroMongo(id, nombreUsuario, r : Registro) : void
+        + guardarHistorialRegistro(nombreUsuario, r : Registro) : void
+        + guardarHistorialJuegoBiblioteca(nombreUsuario, j : JuegoBiblioteca) : void
+        + guardarJuegoBibliotecaEliminado(nombreUsuario, j : JuegoBiblioteca) : void
+        + guardarUsuario(u : Usuario) : void
+        + autenticarMongo(nombre, password) : Usuario
+        + guardarRegistroEliminado(nombreUsuario, r : Registro) : void
+        + guardarExportacionMongo(nombreUsuario, total, costo) : void
+    }
+
+    class FreeToGameService {
+        --
+        + obtenerJuegos() : List<Juego>
+    }
+}
+
+' ══════════════════════════════════════
+' PAQUETE: controllers
+' ══════════════════════════════════════
+package "com.proyecto.controllers" {
+
+    class LoginController {
+        - usuarioField : TextField
+        - passwordField : PasswordField
+        - mensajeLabel : Label
+        --
+        + handleLogin() : void
+        + handleCrearCuenta() : void
+        - abrirFormulario(usuario : Usuario, sesionId : int) : void
+    }
+
+    class RegistroController {
+        - nuevoUsuarioField : TextField
+        - nuevoPasswordField : PasswordField
+        - confirmarPasswordField : PasswordField
+        - rolCombo : ComboBox<String>
+        - codigoConsumidorField : TextField
+        - mensajeLabel : Label
+        - {static} CODIGO_CONSUMIDOR : String
+        --
+        + initialize() : void
+        + handleRegistrar() : void
+        + handleCancelar() : void
+        - mostrarExito(msg : String) : void
+        - cerrarVentana() : void
+    }
+
+    class ApiGamesController {
+        - tablaJuegos : TableView<Juego>
+        - colTitulo : TableColumn
+        - colGenero : TableColumn
+        - colPlataforma : TableColumn
+        - colPublisher : TableColumn
+        - nombreUsuario : String
+        --
+        + setUsuario(nombreUsuario : String) : void
+        + initialize() : void
+        - cargarDatos() : void
+        + agregarBien() : void
+        + agregarMal() : void
+        - agregarJuego(estado : String) : void
+        + verBiblioteca() : void
+        - mostrarInfo(titulo, contenido) : void
+    }
+
+    class Controller {
+        - sliderEstado : Slider
+        - labelEstado : Label
+        - horasJuegoField : TextField
+        - horasProductivasField : TextField
+        - generoCombo : ComboBox<String>
+        - edadField : TextField
+        - btnGuardarRegistro : Button
+        - btnMisRegistros : Button
+        - btnVerRegistros : Button
+        - btnExportar : Button
+        - btnApiGames : Button
+        - rol : String
+        - nombreUsuario : String
+        - sesionId : int
+        --
+        + setUsuario(usuario : Usuario, sesionId : int) : void
+        + setRol(rol : String) : void
+        + initialize() : void
+        - configurarVistaPorRol() : void
+        - actualizarEstadoLabel(valor : double) : void
+        + verificarHoras() : void
+        - abrirEditorRegistro(registro : Registro, datos : ObservableList) : void
+        + verMisRegistros() : void
+        - mostrarAlerta12Horas() : void
+        - mostrarDirectorioProfesionales(profesionales : List<String[]>) : void
+        - mostrarAlertaPorHoras(juego : int) : void
+        + mostrarRegistrosAnonimos() : void
+        + exportarCSV() : void
+        + cerrarSesion() : void
+        + abrirJuegosAPI() : void
+        - mostrarInfo(titulo, contenido) : void
+        - pct(parte, total) : int
+    }
+}
+
+' ══════════════════════════════════════
+' CLASE PRINCIPAL
+' ══════════════════════════════════════
+package "com.proyecto" {
+    class Main {
+        + start(primaryStage : Stage) : void
+        + stop() : void
+        + {static} main(args : String[]) : void
+    }
+}
+
+' ══════════════════════════════════════
+' RELACIONES
+' ══════════════════════════════════════
+
+' Main inicializa todo
+Main --> ConexionMongo : usa
+Main --> InicializadorBD : usa
+Main --> GestorUsuarios : usa
+Main --> FreeToGameService : usa
+
+' Inicializador usa SQLite
+InicializadorBD --> ConexionSQLite : usa
+
+' Gestores usan conexiones
+GestorUsuarios --> ConexionDB : usa
+GestorUsuarios --> GestorMongo : usa
+GestorUsuarios ..> Usuario : crea/retorna
+
+GestorRegistros --> ConexionDB : usa
+GestorRegistros --> ConexionSQLite : usa
+GestorRegistros --> GestorMongo : usa
+GestorRegistros ..> Registro : gestiona
+GestorRegistros ..> JuegoBiblioteca : gestiona
+GestorRegistros ..> Juego : usa
+
+GestorMongo --> ConexionMongo : usa
+GestorMongo ..> Registro : serializa
+GestorMongo ..> JuegoBiblioteca : serializa
+GestorMongo ..> Usuario : serializa
+
+FreeToGameService ..> Juego : crea
+
+' Controllers usan servicios
+LoginController --> GestorUsuarios : usa
+LoginController --> GestorRegistros : usa
+LoginController ..> Usuario : recibe
+
+RegistroController --> GestorUsuarios : usa
+
+ApiGamesController --> FreeToGameService : usa
+ApiGamesController --> GestorRegistros : usa
+ApiGamesController ..> Juego : muestra
+
+Controller --> GestorRegistros : usa
+Controller ..> Registro : gestiona
+Controller ..> Usuario : recibe
+Controller --> ApiGamesController : abre
+
+' Herencia (JavaFX Application)
+Main --|> Application
+
+@enduml

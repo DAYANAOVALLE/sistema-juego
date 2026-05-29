@@ -1,0 +1,17 @@
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\controllers\ApiGamesController.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\controllers\Controller.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\controllers\LoginController.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\controllers\RegistroController.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\database\ConexionDB.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\database\ConexionMongo.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\database\ConexionSQLite.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\database\InicializadorBD.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\Main.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\service\FreeToGameService.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\service\GestorMongo.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\service\GestorRegistros.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\service\GestorUsuarios.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\service\Juego.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\service\JuegoBiblioteca.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\service\Registro.java
+C:\Users\sala7.FI-LABSISTEMAS.001\Desktop\proyecto_mysql (2)\proyecto_mysql (1)\proyecto_mysql\src\main\java\com\proyecto\service\Usuario.java

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.proyecto.controllers.ApiGamesController">
+
+    <top>
+
+        <HBox spacing="10"
+              alignment="CENTER_LEFT"
+              style="-fx-padding: 10;">
+
+            <Button text="💚 Agregar a BIEN"
+                    onAction="#agregarBien"/>
+
+            <Button text="💔 Agregar a MAL"
+                    onAction="#agregarMal"/>
+
+            <Button text="📚 Ver biblioteca"
+                    onAction="#verBiblioteca"/>
+
+        </HBox>
+
+    </top>
+
+    <center>
+
+        <TableView fx:id="tablaJuegos">
+
+            <columns>
+
+                <TableColumn fx:id="colTitulo"
+                             text="Título"
+                             prefWidth="220"/>
+
+                <TableColumn fx:id="colGenero"
+                             text="Género"
+                             prefWidth="140"/>
+
+                <TableColumn fx:id="colPlataforma"
+                             text="Plataforma"
+                             prefWidth="180"/>
+
+                <TableColumn fx:id="colPublisher"
+                             text="Publisher"
+                             prefWidth="180"/>
+
+            </columns>
+
+        </TableView>
+
+    </center>
+
+</BorderPane>
